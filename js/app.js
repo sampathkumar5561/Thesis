@@ -177,6 +177,22 @@
   $("openList").innerHTML = P.openItems.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
   $("refList").innerHTML = P.references.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("");
 
+  // Phone menu: open and close the section list from the Menu button
+  var menuBtn = document.querySelector(".menu-btn");
+  var topbar = document.querySelector(".topbar");
+  if (menuBtn && topbar) {
+    menuBtn.addEventListener("click", function () {
+      var open = topbar.classList.toggle("menu-open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+    document.querySelectorAll(".topbar nav a").forEach(function (a) {
+      a.addEventListener("click", function () {
+        topbar.classList.remove("menu-open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
   // Integrity warning if the data ever stops adding up
   var ok = builtUp === P.totals.builtUp && open === P.totals.open && builtUp + open === site;
   if (!ok) {

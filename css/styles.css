@@ -303,6 +303,17 @@ table.data thead th { border-bottom: 1px solid var(--glass-accent); }
 .footer { background: var(--glass-strong); border-top: 1px solid var(--glass-line); }
 .badge.warn { border-color: var(--glass-accent); }
 
+/* Phone menu: the section list folds behind a Menu button */
+.menu-btn { display: none; font: inherit; color: var(--text); background: var(--glass-strong); border: 1px solid var(--glass-accent); border-radius: 999px; padding: .4rem 1rem; cursor: pointer; }
+@media (max-width: 700px) {
+  .topbar { flex-wrap: nowrap; align-items: center; }
+  .menu-btn { display: inline-block; margin-left: auto; }
+  .topbar nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; padding: .4rem 1rem .8rem; background: var(--glass-strong); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-bottom: 1px solid var(--glass-line); }
+  .topbar nav a { padding: .55rem 0; border-bottom: 1px solid var(--glass-line); font-size: 1rem; }
+  .topbar.menu-open nav { display: flex; }
+  .topbar { position: sticky; }
+}
+
 @media (max-width: 600px) {
   body { font-size: 16px; }
   .hero { padding: 2.5rem 1rem 2rem; }

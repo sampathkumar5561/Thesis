@@ -310,7 +310,7 @@ table.data thead th { border-bottom: 1px solid var(--glass-accent); }
 @media (max-width: 700px) {
   .topbar { flex-wrap: nowrap; align-items: center; }
   .menu-btn { display: inline-flex; margin-left: auto; }
-  .topbar nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; padding: .4rem 1rem .8rem; background: var(--glass-strong); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-bottom: 1px solid var(--glass-line); }
+  .topbar nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; padding: .4rem 1rem .8rem; background: #0e0905; border-bottom: 1px solid var(--glass-line); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6); }
   .topbar nav a { padding: .55rem 0; border-bottom: 1px solid var(--glass-line); font-size: 1rem; }
   .topbar.menu-open nav { display: flex; }
   .topbar { position: sticky; }

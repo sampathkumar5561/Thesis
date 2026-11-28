@@ -307,7 +307,7 @@ table.data thead th { border-bottom: 1px solid var(--glass-accent); }
 .menu-btn { display: none; align-items: center; justify-content: center; color: var(--text); background: var(--glass-strong); border: 1px solid var(--glass-accent); border-radius: 999px; width: 40px; height: 40px; padding: 0; cursor: pointer; }
 .menu-btn svg { transition: transform .2s ease; }
 .topbar.menu-open .menu-btn svg { transform: rotate(180deg); }
-@media (max-width: 700px) {
+@media (max-width: 600px) {
   .topbar { flex-wrap: nowrap; align-items: center; }
   .menu-btn { display: inline-flex; margin-left: auto; }
   .topbar nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; padding: .4rem 1rem .8rem; background: #0e0905; border-bottom: 1px solid var(--glass-line); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6); }

@@ -110,7 +110,7 @@ table.moves td { min-width: 190px; }
 .slot-grid .photo { margin: 0; }
 .slot-grid .photo img { max-width: 100%; }
 
-.plan-link { color: var(--text); font-weight: 700; border: 1px solid var(--caramel); border-radius: 6px; padding: .15rem .5rem; }
+.plan-link { color: var(--text); font-weight: 400; }
 .hero-actions { margin: 1.4rem 0 0; }
 .plan { margin: 1rem 0 0; }
 .plan img { display: block; width: 100%; height: auto; border-radius: 10px; border: 3px solid var(--tan); }

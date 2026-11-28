@@ -177,6 +177,28 @@
   $("openList").innerHTML = P.openItems.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
   $("refList").innerHTML = P.references.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("");
 
+  // Opening motion: plays for 10 seconds, then stops. A tap, key press or scroll stops it at once.
+  var root = document.documentElement;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var motionTimer = null;
+  function stopMotion() {
+    if (motionTimer) { clearTimeout(motionTimer); motionTimer = null; }
+    root.classList.remove("motion-on");
+    root.classList.add("motion-off");
+    ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) {
+      document.removeEventListener(ev, stopMotion, true);
+    });
+  }
+  if (!reduce) {
+    root.classList.add("motion-on");
+    ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) {
+      document.addEventListener(ev, stopMotion, true);
+    });
+    motionTimer = setTimeout(stopMotion, 10000);
+  } else {
+    root.classList.add("motion-off");
+  }
+
   // Phone menu: open and close the section list from the Menu button
   var menuBtn = document.querySelector(".menu-btn");
   var topbar = document.querySelector(".topbar");

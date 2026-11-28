@@ -177,7 +177,8 @@
   $("openList").innerHTML = P.openItems.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
   $("refList").innerHTML = P.references.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("");
 
-  // Opening motion: plays for 10 seconds, then stops. A tap, key press or scroll stops it at once.
+  // Opening motion: the page holds still for 10 seconds, then moves once (about 10 seconds).
+  // A tap, key press or scroll stops it at once.
   var root = document.documentElement;
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var motionTimer = null;
@@ -194,7 +195,7 @@
     ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) {
       document.addEventListener(ev, stopMotion, true);
     });
-    motionTimer = setTimeout(stopMotion, 10000);
+    motionTimer = setTimeout(stopMotion, 20000);
   } else {
     root.classList.add("motion-off");
   }

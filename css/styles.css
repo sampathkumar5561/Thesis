@@ -303,13 +303,14 @@ table.data thead th { border-bottom: 1px solid var(--glass-accent); }
 .footer { background: var(--glass-strong); border-top: 1px solid var(--glass-line); }
 .badge.warn { border-color: var(--glass-accent); }
 
-/* Opening motion: runs for 10 seconds (see app.js), stops on tap, key press or scroll. */
-@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+/* Opening motion: the page holds still for 10 seconds, then moves once (see app.js).
+   A tap, key press or scroll stops it at once. Content stays fully visible throughout. */
+@keyframes rise { from { transform: translateY(14px); } to { transform: none; } }
 @keyframes drift { from { transform: scale(1.08); } to { transform: scale(1); } }
-html.motion-on body::before { animation: drift 10s ease-out both; }
+html.motion-on body::before { animation: drift 10s ease-out 10s both; }
 html.motion-on .block > *, html.motion-on .stat, html.motion-on .card, html.motion-on .stages li,
 html.motion-on .renders figure, html.motion-on .section-chart .col, html.motion-on .swot > div {
-  animation: rise .8s ease both;
+  animation: rise .8s ease 10s;
 }
 html.motion-off *, html.motion-off *::before, html.motion-off *::after { animation: none !important; }
 

@@ -303,17 +303,6 @@ table.data thead th { border-bottom: 1px solid var(--glass-accent); }
 .footer { background: var(--glass-strong); border-top: 1px solid var(--glass-line); }
 .badge.warn { border-color: var(--glass-accent); }
 
-/* Opening motion: the page holds still for 10 seconds, then moves once (see app.js).
-   A tap, key press or scroll stops it at once. Content stays fully visible throughout. */
-@keyframes rise { from { transform: translateY(14px); } to { transform: none; } }
-@keyframes drift { from { transform: scale(1.08); } to { transform: scale(1); } }
-html.motion-on body::before { animation: drift 10s ease-out 10s both; }
-html.motion-on .block > *, html.motion-on .stat, html.motion-on .card, html.motion-on .stages li,
-html.motion-on .renders figure, html.motion-on .section-chart .col, html.motion-on .swot > div {
-  animation: rise .8s ease 10s;
-}
-html.motion-off *, html.motion-off *::before, html.motion-off *::after { animation: none !important; }
-
 /* Phone menu: the section list folds behind a Menu button */
 .menu-btn { display: none; align-items: center; justify-content: center; color: var(--text); background: var(--glass-strong); border: 1px solid var(--glass-accent); border-radius: 999px; width: 40px; height: 40px; padding: 0; cursor: pointer; }
 .menu-btn svg { transition: transform .2s ease; }

@@ -15,9 +15,9 @@
   --amber: #b8862a;
   --sand: #5b4430;
   --warn-bg: #6b4a10;
-  /* Headings: Instrument Serif (Google Fonts). Body text: Century Gothic where installed, Didact Gothic elsewhere. */
-  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
-  --sans: "Century Gothic", "Didact Gothic", "Segoe UI", Arial, sans-serif;
+  /* Headings: Fraunces. Body text: Manrope (Google Fonts). */
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --sans: "Manrope", "Segoe UI", Arial, sans-serif;
 }
 
 * { box-sizing: border-box; }

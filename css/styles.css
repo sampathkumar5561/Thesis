@@ -304,10 +304,12 @@ table.data thead th { border-bottom: 1px solid var(--glass-accent); }
 .badge.warn { border-color: var(--glass-accent); }
 
 /* Phone menu: the section list folds behind a Menu button */
-.menu-btn { display: none; font: inherit; color: var(--text); background: var(--glass-strong); border: 1px solid var(--glass-accent); border-radius: 999px; padding: .4rem 1rem; cursor: pointer; }
+.menu-btn { display: none; align-items: center; justify-content: center; color: var(--text); background: var(--glass-strong); border: 1px solid var(--glass-accent); border-radius: 999px; width: 40px; height: 40px; padding: 0; cursor: pointer; }
+.menu-btn svg { transition: transform .2s ease; }
+.topbar.menu-open .menu-btn svg { transform: rotate(180deg); }
 @media (max-width: 700px) {
   .topbar { flex-wrap: nowrap; align-items: center; }
-  .menu-btn { display: inline-block; margin-left: auto; }
+  .menu-btn { display: inline-flex; margin-left: auto; }
   .topbar nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; padding: .4rem 1rem .8rem; background: var(--glass-strong); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-bottom: 1px solid var(--glass-line); }
   .topbar nav a { padding: .55rem 0; border-bottom: 1px solid var(--glass-line); font-size: 1rem; }
   .topbar.menu-open nav { display: flex; }

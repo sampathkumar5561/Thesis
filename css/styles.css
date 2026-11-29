@@ -294,7 +294,8 @@ table.data thead th { border-bottom: 1px solid var(--glass-accent); }
   letter-spacing: .03em;
   box-shadow: none;
 }
-.btn:hover { background: rgba(255, 255, 255, 0.18); filter: none; }
+.btn { text-decoration: none; }
+.btn:hover, .btn:focus-visible { background: rgba(255, 255, 255, 0.18); filter: none; text-decoration: none; }
 
 .footer { background: var(--glass-strong); border-top: 1px solid var(--glass-line); }
 .badge.warn { border-color: var(--glass-accent); }

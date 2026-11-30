@@ -12,11 +12,16 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
 
   <header class="topbar">
     <a class="brand" href="#top">Narihalla Center</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Show sections"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <nav id="siteNav" aria-label="Sections">
+      <div class="search" role="search">
+        <input type="search" id="siteSearch" placeholder="Search the site" aria-label="Search the site" autocomplete="off">
+        <ul id="searchResults" class="search-results" hidden></ul>
+      </div>
       <a href="#concept">Concept</a>
       <a href="#location">Location</a>
       <a href="#surroundings">Surroundings</a>
@@ -42,6 +47,15 @@
       <div class="stats" id="heroStats"></div>
       <p class="hero-actions"><a class="btn" href="#masterplan">View master plan</a> <a class="btn" href="https://sampathkumar5561.github.io/Thesis/Thesis-Report.pdf" target="_blank" rel="noopener">Download thesis report (PDF)</a></p>
     </section>
+
+    <div class="print-summary" id="printSummary" aria-hidden="true">
+      <h1 id="psTitle"></h1>
+      <p id="psAbstract"></p>
+      <h2>Key figures</h2>
+      <ul id="psFigures"></ul>
+      <h2>Visitor sequence</h2>
+      <ol id="psStages"></ol>
+    </div>
 
     <section id="concept-section" class="block">
       <h2 id="concept-h">The concept</h2>
@@ -185,6 +199,7 @@
       <h2>Area programme</h2>
       <p class="lead">Built-up <strong id="builtUpTotal"></strong> sqm (<span id="builtUpPct"></span>) and open area <strong id="openTotal"></strong> sqm (<span id="openPct"></span>) on a <span id="siteSqm"></span> sqm site.</p>
       <div class="split" role="img" aria-label="Built-up versus open area split" id="siteSplit"></div>
+      <div class="stats" id="areaStats"></div>
 
       <h3>Built-up area by sequence and zone</h3>
       <div class="bars-h" id="areaBars"></div>
@@ -327,12 +342,24 @@
       <h2>Design resolution: open items</h2>
       <p class="lead">Parts of the thesis are still being confirmed. They are listed here rather than shown as finished.</p>
       <ul class="open-list" id="openList"></ul>
+      <form id="commentForm" class="comment-form">
+        <label for="commentText"><strong>Leave a comment</strong></label>
+        <textarea id="commentText" rows="4" placeholder="Write a comment for the thesis team"></textarea>
+        <p class="row-actions"><button class="btn" type="submit">Copy comment</button></p>
+        <p class="note" id="commentStatus" aria-live="polite">The comment is copied to your clipboard. Paste it into an email or message to send it.</p>
+      </form>
     </section>
 
     <section id="references" class="block">
       <h2>References</h2>
       <p class="note">APA 7th edition.</p>
       <ol class="refs" id="refList"></ol>
+      <h3>Image credits</h3>
+      <ul class="refs">
+        <li>Renders, site plans, master plan, design drawings and the thesis report: thesis designer.</li>
+        <li>Cave photograph: used with permission, as stated in the thesis figure caption. Confirm the permission before public use.</li>
+        <li>Background photograph, surroundings photographs and material photographs (banded stone, timber, black stone, rammed earth, bamboo and concrete): source not recorded. Confirm the source and licence, or replace them with your own photographs, before public use.</li>
+      </ul>
     </section>
   </main>
 
@@ -340,6 +367,7 @@
     <p>Companion website for the thesis <em id="footerTitle"></em>. Data is taken from the thesis report and its area programme (v2).</p>
   </footer>
 
+  <button class="to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>
 </body>

@@ -76,7 +76,10 @@
       '<div class="slot-grid">' + slot("Plan: to be added") + slot("Section: to be added") + slot("Elevation: to be added") + "</div>" +
       "<h3>Renders</h3>" +
       '<div class="slot-grid">' + render + "</div>" +
-      '<p class="hero-actions"><a class="btn" href="#sequence">Back to the sequence</a></p>' +
+      '<p class="hero-actions"><a class="btn" href="#sequence">Back to the sequence</a>' +
+      (i > 0 ? ' <a class="btn" href="#' + stageId(P.stages[i - 1]) + '">Previous: ' + esc(P.stages[i - 1].name) + "</a>" : "") +
+      (i < P.stages.length - 1 ? ' <a class="btn" href="#' + stageId(P.stages[i + 1]) + '">Next: ' + esc(P.stages[i + 1].name) + "</a>" : "") +
+      "</p>" +
       "</article>";
   }).join("");
 
@@ -198,6 +201,111 @@
         viewerImg.alt = img.alt;
         planDialog.showModal();
       });
+    });
+  }
+
+  // Key figures under the area chart
+  var areaStats = $("areaStats");
+  if (areaStats) {
+    areaStats.innerHTML = [
+      [fmt(site) + " sqm", "Total site (10 acres)"],
+      [fmt(builtUp) + " sqm", "Built-up area"],
+      [fmt(open) + " sqm", "Open and landscape"],
+      [pct(builtUp, site), "Built-up share of site"]
+    ].map(function (s) {
+      return '<div class="stat"><strong>' + esc(s[0]) + "</strong><span>" + esc(s[1]) + "</span></div>";
+    }).join("");
+  }
+
+  // Print summary (used by the browser's print function; hidden on screen)
+  var printSummary = $("printSummary");
+  if (printSummary) {
+    $("psTitle").textContent = P.title;
+    $("psAbstract").textContent = P.abstract;
+    $("psFigures").innerHTML = [
+      "Total site: " + fmt(site) + " sqm (" + P.site.acres + " acres)",
+      "Built-up area: " + fmt(builtUp) + " sqm (" + pct(builtUp, site) + ")",
+      "Open and landscape area: " + fmt(open) + " sqm (" + pct(open, site) + ")"
+    ].map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
+    $("psStages").innerHTML = P.stages.map(function (s) {
+      return "<li><strong>" + esc(s.name) + ":</strong> " + esc(s.text) + "</li>";
+    }).join("");
+  }
+
+  // Section search: type a word, pick a section from the list
+  var searchInput = $("siteSearch");
+  var searchList = $("searchResults");
+  var topbarEl = document.querySelector(".topbar");
+  if (searchInput && searchList) {
+    var sectionIndex = Array.prototype.slice.call(document.querySelectorAll("main > section")).map(function (sec) {
+      var h = sec.querySelector("h2");
+      return { id: sec.id, title: h ? h.textContent.trim() : sec.id, text: sec.textContent.toLowerCase() };
+    }).filter(function (x) { return x.id; });
+
+    var renderSearch = function () {
+      var q = searchInput.value.trim().toLowerCase();
+      if (!q) { searchList.hidden = true; searchList.innerHTML = ""; return; }
+      var hits = sectionIndex.filter(function (x) { return x.text.indexOf(q) !== -1; }).slice(0, 8);
+      searchList.innerHTML = hits.length
+        ? hits.map(function (h) { return '<li><a href="#' + h.id + '">' + esc(h.title) + "</a></li>"; }).join("")
+        : '<li><span class="search-empty">No match</span></li>';
+      searchList.hidden = false;
+    };
+    searchInput.addEventListener("input", renderSearch);
+    searchInput.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { searchInput.value = ""; renderSearch(); searchInput.blur(); }
+      if (e.key === "Enter") {
+        var first = searchList.querySelector("a");
+        if (first) { location.hash = first.getAttribute("href"); searchList.hidden = true; }
+      }
+    });
+    document.addEventListener("click", function (e) {
+      var inResults = e.target.closest && e.target.closest(".search-results a");
+      if (inResults) {
+        searchList.hidden = true;
+        if (topbarEl) { topbarEl.classList.remove("menu-open"); }
+        return;
+      }
+      if (!e.target.closest || !e.target.closest(".search")) { searchList.hidden = true; }
+    });
+  }
+
+  // Reading progress bar and back-to-top button
+  var progressBar = document.querySelector(".progress");
+  var toTop = document.querySelector(".to-top");
+  var onScrollPosition = function () {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var p = max > 0 ? window.scrollY / max : 0;
+    if (progressBar) { progressBar.style.transform = "scaleX(" + Math.min(1, Math.max(0, p)).toFixed(4) + ")"; }
+    if (toTop) { toTop.classList.toggle("show", window.scrollY > 600); }
+  };
+  window.addEventListener("scroll", onScrollPosition, { passive: true });
+  window.addEventListener("resize", onScrollPosition);
+  onScrollPosition();
+  if (toTop) {
+    toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+  }
+
+  // Comment box: copies the text, since the hosted page cannot send messages itself
+  var commentForm = $("commentForm");
+  if (commentForm) {
+    commentForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var box = $("commentText");
+      var status = $("commentStatus");
+      var text = box.value.trim();
+      if (!text) { status.textContent = "Write a comment first."; return; }
+      var fallback = function () {
+        box.select();
+        status.textContent = "Press Ctrl+C to copy the selected text, then paste it into an email or message.";
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          status.textContent = "Copied. Paste it into an email or message to send it.";
+        }, fallback);
+      } else {
+        fallback();
+      }
     });
   }
 

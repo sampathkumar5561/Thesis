@@ -181,9 +181,24 @@
   var planOpen = document.querySelector(".plan-open");
   var planDialog = document.getElementById("planDialog");
   if (planOpen && planDialog && typeof planDialog.showModal === "function") {
-    planOpen.addEventListener("click", function () { planDialog.showModal(); });
+    var viewerImg = planDialog.querySelector("img");
+    var planImg = planOpen.querySelector("img");
+    planOpen.addEventListener("click", function () {
+      viewerImg.src = planImg.src;
+      viewerImg.alt = planImg.alt;
+      planDialog.showModal();
+    });
     planDialog.querySelector(".plan-close").addEventListener("click", function () { planDialog.close(); });
     planDialog.addEventListener("click", function (e) { if (e.target === planDialog) { planDialog.close(); } });
+
+    // Every other gallery image opens in the same full-view dialog
+    document.querySelectorAll(".renders img, .surr img, .card.mat img, .photo img").forEach(function (img) {
+      img.addEventListener("click", function () {
+        viewerImg.src = img.currentSrc || img.src;
+        viewerImg.alt = img.alt;
+        planDialog.showModal();
+      });
+    });
   }
 
   // Phone menu: open and close the section list from the Menu button

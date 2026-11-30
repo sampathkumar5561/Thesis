@@ -113,6 +113,9 @@ table.moves td { min-width: 190px; }
 .plan-link { color: var(--text); font-weight: 400; }
 .hero-actions { margin: 1.4rem 0 0; }
 .plan { margin: 1rem 0 0; }
+/* Gallery images: no captions below, tap to view full screen */
+.renders figcaption, .plan figcaption, .photo figcaption, .slot-grid figcaption { display: none; }
+.renders img, .surr img, .card.mat img, .photo img { cursor: zoom-in; }
 .plan-open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 10px; }
 .plan-open img { cursor: zoom-in; }
 .plan-dialog { width: 100vw; max-width: 100vw; height: 100vh; max-height: 100vh; margin: 0; padding: 0; border: 0; background: #0e0905; color: #ffffff; display: flex; align-items: center; justify-content: center; }

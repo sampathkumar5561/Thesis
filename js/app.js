@@ -177,6 +177,15 @@
   $("openList").innerHTML = P.openItems.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
   $("refList").innerHTML = P.references.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("");
 
+  // Master plan: tap to open full view, close with the Close button, Escape or a tap outside the image
+  var planOpen = document.querySelector(".plan-open");
+  var planDialog = document.getElementById("planDialog");
+  if (planOpen && planDialog && typeof planDialog.showModal === "function") {
+    planOpen.addEventListener("click", function () { planDialog.showModal(); });
+    planDialog.querySelector(".plan-close").addEventListener("click", function () { planDialog.close(); });
+    planDialog.addEventListener("click", function (e) { if (e.target === planDialog) { planDialog.close(); } });
+  }
+
   // Phone menu: open and close the section list from the Menu button
   var menuBtn = document.querySelector(".menu-btn");
   var topbar = document.querySelector(".topbar");

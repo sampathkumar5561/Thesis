@@ -294,9 +294,15 @@
       <h2>Master plan</h2>
       <p class="lead">The whole site on the 10-acre plot: the Center, the landscape zones, the amphitheatre and the service areas.</p>
       <figure class="plan">
-        <img src="img/masterplan.jpg" alt="Master plan of the Center on the 10-acre site at Narihalla Dam" loading="lazy">
-        <figcaption>Master plan, whole site</figcaption>
+        <button class="plan-open" type="button" aria-label="Open the master plan in full view">
+          <img src="img/masterplan.jpg" alt="Master plan of the Center on the 10-acre site at Narihalla Dam" loading="lazy">
+        </button>
+        <figcaption>Master plan, whole site. Tap to view full screen.</figcaption>
       </figure>
+      <dialog id="planDialog" class="plan-dialog" aria-label="Master plan, full view">
+        <button class="plan-close" type="button" aria-label="Close">Close</button>
+        <img src="img/masterplan.jpg" alt="Master plan of the Center on the 10-acre site at Narihalla Dam">
+      </dialog>
     </section>
 
     <section id="climate" class="block alt">
